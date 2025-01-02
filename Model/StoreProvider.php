@@ -14,14 +14,14 @@ class StoreProvider
     public function getStores(): array
     {
         $stores = $this->storeRepository->getList();
-        $stores = array_filter($stores, [$this, 'istStoreApplicable']);
+        $stores = array_filter($stores, [$this, 'isStoreApplicable']);
         usort($stores, [$this, 'sortById']);
         usort($stores, [$this, 'sortBySortOrder']);
 
         return $stores;
     }
 
-    protected function istStoreApplicable(\Magento\Store\Api\Data\StoreInterface $store): bool
+    protected function isStoreApplicable(\Magento\Store\Api\Data\StoreInterface $store): bool
     {
         return $store->getIsActive() && $store->getCode() !== \Magento\Store\Model\Store::ADMIN_CODE;
     }
