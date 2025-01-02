@@ -1,0 +1,15 @@
+{
+    "name": "creativestyle/magesuite-store-domain",
+    "description": "Extension allows to load specific store view by store url and domain",
+    "type": "magento2-module",
+    "homepage": "https://creativestyle.de",
+    "license": "OSL-3.0",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageSuite\\StoreDomain\\": ""
+        }
+    }
+}
