@@ -37,10 +37,14 @@ class StoreUrlMap
         }
 
         $this->load();
+        $httpHost = (string)$this->request->getHttpHost();
 
         foreach ($this->storeUrlMap as $url => $storeCode) {
-
             if (str_contains($url, sprintf('/%s/', $code))) {
+                if ($httpHost && !str_starts_with($url, $httpHost)) {
+                    continue;
+                }
+
                 return true;
             }
         }
