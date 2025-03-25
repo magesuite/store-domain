@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Store\Model\StoreResolver">
+        <plugin name="resolve_store_id_from_url"
+                type="MageSuite\StoreDomain\Plugin\Magento\Store\Model\StoreResolver\ResolveStoreIdFromUrl"
+                sortOrder="10"/>
+    </type>
+
+    <type name="Magento\Store\App\Request\PathInfoProcessor">
+        <plugin name="trim_requested_code_from_path_info"
+                type="MageSuite\StoreDomain\Plugin\Magento\Framework\App\Request\PathInfoProcessorInterface\TrimRequestedCodeFromPathInfo"
+                sortOrder="10"/>
+    </type>
+</config>
