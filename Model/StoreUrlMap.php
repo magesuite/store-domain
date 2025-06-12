@@ -10,6 +10,8 @@ class StoreUrlMap
 
     protected ?array $storeUrlMap = null;
 
+    protected bool $isFallbackApplied = false;
+
     public function __construct(
         protected \Magento\Framework\FlagManager $flagManager,
         protected \MageSuite\StoreDomain\Model\StoreProvider $storeProvider,
@@ -28,6 +30,11 @@ class StoreUrlMap
         }
 
         return null;
+    }
+
+    public function isStoreFallbackApplied(): bool
+    {
+        return $this->isFallbackApplied;
     }
 
     public function validateRequestedCode(?string $code): bool
@@ -57,14 +64,22 @@ class StoreUrlMap
         $this->load();
         $requestedCode = $this->urlParser->getCode();
         $defaultStoreCode = $this->storeUrlMap[$domain] ?? null;
+        $this->isFallbackApplied = false;
 
         if (!$requestedCode) {
+            $this->isFallbackApplied = true;
             return $defaultStoreCode;
         }
 
         $storeUrl = sprintf('%s/%s/', $domain, $requestedCode);
+        $storeCode = $this->storeUrlMap[$storeUrl] ?? null;
 
-        return $this->storeUrlMap[$storeUrl] ?? $defaultStoreCode;
+        if (!$storeCode) {
+            $storeCode = $defaultStoreCode;
+            $this->isFallbackApplied = true;
+        }
+
+        return $storeCode;
     }
 
     public function load(bool $forceReload = false): self
