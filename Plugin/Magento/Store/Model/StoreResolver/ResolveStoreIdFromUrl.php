@@ -7,6 +7,8 @@ namespace MageSuite\StoreDomain\Plugin\Magento\Store\Model\StoreResolver;
 class ResolveStoreIdFromUrl
 {
     protected bool $isProcessing = false;
+    protected bool $isStoreResolved = false;
+
     public function __construct(
         protected \Magento\Framework\App\Request\Http $request,
         protected \MageSuite\StoreDomain\Model\StoreUrlMap $storeUrlMap,
@@ -16,17 +18,33 @@ class ResolveStoreIdFromUrl
 
     public function beforeGetCurrentStoreId(\Magento\Store\Model\StoreResolver $subject): void
     {
-        if (!$this->configuration->isResolveStoreByUrlEnabled() || $this->isProcessing) {
+        if (!$this->configuration->isResolveStoreByUrlEnabled() || $this->isProcessing || $this->isStoreResolved) {
             return;
         }
 
-        if (!$this->request->getParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME)) {
-            $this->isProcessing = true;
-            $storeCode = $this->storeUrlMap->resolve();
-            $this->isProcessing = false;
-            if ($storeCode) {
-                $this->request->setParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME, $storeCode);
-            }
+        $this->isProcessing = true;
+        $resolvedStoreCode = $this->storeUrlMap->resolve();
+        $requestedStoreCodeParam = $this->request->getParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME);
+        $this->isStoreResolved = true;
+
+        if ($requestedStoreCodeParam && $this->storeUrlMap->isStoreFallbackApplied()) {
+            $resolvedStoreCode = $requestedStoreCodeParam;
+            $this->isStoreResolved = false;
         }
+        $this->isProcessing = false;
+
+        if ($resolvedStoreCode) {
+            $this->request->setParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME, $resolvedStoreCode);
+        }
+    }
+
+    public function afterGetCurrentStoreId(\Magento\Store\Model\StoreResolver $subject, mixed $result): mixed
+    {
+        if ($this->isStoreResolved && $this->request->getParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME)) {
+            $this->request->setParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME, null);
+            $this->isStoreResolved = false;
+        }
+
+        return $result;
     }
 }
