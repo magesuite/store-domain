@@ -35,6 +35,10 @@ class ResolveStoreIdFromUrl
 
         if ($resolvedStoreCode) {
             $this->request->setParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME, $resolvedStoreCode);
+            // set server parameters to make sure that http context was updated properly
+            $this->request->getServer()->set(\Magento\Store\Model\StoreManager::PARAM_RUN_CODE, $resolvedStoreCode);
+            $this->request->getServer()->set(\Magento\Store\Model\StoreManager::PARAM_RUN_TYPE, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+
         }
     }
 
