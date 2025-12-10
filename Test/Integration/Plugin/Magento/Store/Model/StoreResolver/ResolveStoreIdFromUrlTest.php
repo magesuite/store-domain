@@ -46,10 +46,12 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
         $this->getRequest()->setParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME, null);
 
         $this->dispatch($storeUrl);
+        $context = $this->_objectManager->get(\Magento\Framework\App\Http\Context::class);
+        $contextStore = $context->getValue(\Magento\Store\Model\StoreManagerInterface::CONTEXT_STORE);
         $store = $this->storeManager->getStore();
         $this->assertEquals($expectedStoreCode, $store->getCode());
-
         $this->assertEquals($storeParamValue, $this->getRequest()->getParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME));
+        $this->assertEquals($storeParamValue ?: $expectedStoreCode, $contextStore);
     }
 
     protected function storeUrlDataProvider(): array
