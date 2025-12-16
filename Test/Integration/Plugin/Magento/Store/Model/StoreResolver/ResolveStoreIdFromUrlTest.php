@@ -23,6 +23,7 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
     /**
      * @magentoDbIsolation enabled
      * @magentoAppIsolation enabled
+     * @magentoAppArea frontend
      * @magentoDataFixture MageSuite_StoreDomain::Test/Integration/_files/stores.php
      * @magentoConfigFixture default_store web/unsecure/base_link_url http://localhost/
      * @magentoConfigFixture store1_store web/unsecure/base_link_url http://localhost/en/
