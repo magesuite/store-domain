@@ -56,4 +56,3 @@ foreach ($stores as $storeData) {
     $store->setData($storeData);
     $store->save();
 }
-

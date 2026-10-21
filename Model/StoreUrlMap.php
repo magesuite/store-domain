@@ -100,6 +100,11 @@ class StoreUrlMap
         return $this;
     }
 
+    public function invalidate(): void
+    {
+        $this->flagManager->saveFlag(self::STORE_URL_MAP_FLAG, '');
+    }
+
     protected function build(): array
     {
         $storeUrlMap = [];

@@ -6,30 +6,44 @@ namespace MageSuite\StoreDomain\Test\Integration\Observer;
 
 class RebuildStoreUrlMapTest extends \PHPUnit\Framework\TestCase
 {
+    protected ?\Magento\Framework\ObjectManagerInterface $objectManager;
     protected ?\Magento\Framework\Event\Manager $eventManager;
     protected ?\Magento\Framework\FlagManager $flagManager;
     protected ?\Magento\Framework\Serialize\SerializerInterface $serializer;
 
     protected function setUp(): void
     {
-        $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
-        $this->eventManager = $objectManager->create(\Magento\Framework\Event\Manager::class);
-        $this->flagManager = $objectManager->create(\Magento\Framework\FlagManager::class);
-        $this->serializer = $objectManager->create(\Magento\Framework\Serialize\SerializerInterface::class);
+        $this->objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
+        $this->eventManager = $this->objectManager->create(\Magento\Framework\Event\Manager::class);
+        $this->flagManager = $this->objectManager->create(\Magento\Framework\FlagManager::class);
+        $this->serializer = $this->objectManager->create(\Magento\Framework\Serialize\SerializerInterface::class);
     }
 
-    public function testItRebuildsStoreMapAfterCacheClean(): void
+    /**
+     * @dataProvider cacheFlushEventDataProvider
+     * @SuppressWarnings(PHPMD.LongMethodName)
+     */
+    public function testItRebuildsStaleStoreUrlMapOnFirstLoadAfterCacheFlush(string $eventName): void
     {
-        $flagData = $this->flagManager->getFlagData(\MageSuite\StoreDomain\Model\StoreUrlMap::STORE_URL_MAP_FLAG);
-        $this->assertNull($flagData);
+        $this->flagManager->saveFlag(\MageSuite\StoreDomain\Model\StoreUrlMap::STORE_URL_MAP_FLAG, $this->serializer->serialize(['stale.example' => 'default']));
 
-        $this->eventManager->dispatch('adminhtml_cache_flush_system');
+        $this->eventManager->dispatch($eventName);
+        $this->assertEmpty($this->flagManager->getFlagData(\MageSuite\StoreDomain\Model\StoreUrlMap::STORE_URL_MAP_FLAG));
+
+        $this->objectManager->create(\MageSuite\StoreDomain\Model\StoreUrlMap::class)->load();
         $flagData = $this->flagManager->getFlagData(\MageSuite\StoreDomain\Model\StoreUrlMap::STORE_URL_MAP_FLAG);
-        $this->assertNotEmpty($flagData);
         $this->assertEquals([
             'localhost/index.php/' => 'default',
             'localhost' => 'default'
         ], $this->serializer->unserialize($flagData));
+    }
+
+    public static function cacheFlushEventDataProvider(): array
+    {
+        return [
+            'flush magento cache' => ['adminhtml_cache_flush_system'],
+            'flush cache storage' => ['adminhtml_cache_flush_all'],
+        ];
     }
 
     protected function tearDown(): void

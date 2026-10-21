@@ -9,7 +9,6 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
     protected ?\Magento\Store\Model\StoreManagerInterface $storeManager;
     protected ?\Magento\Framework\FlagManager $flagManager;
     protected ?\MageSuite\StoreDomain\Model\UrlParser $urlParser;
-    protected ?\Magento\Framework\Event\Manager $eventManager;
 
     protected function setUp(): void
     {
@@ -17,7 +16,6 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
         $this->storeManager = $this->_objectManager->create(\Magento\Store\Model\StoreManagerInterface::class);
         $this->flagManager = $this->_objectManager->create(\Magento\Framework\FlagManager::class);
         $this->urlParser = $this->_objectManager->create(\MageSuite\StoreDomain\Model\UrlParser::class);
-        $this->eventManager = $this->_objectManager->create(\Magento\Framework\Event\Manager::class);
     }
 
     /**
@@ -41,7 +39,7 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
     {
         $urlParts = $this->urlParser->parse($storeUrl);
         $this->getRequest()->setBaseUrl($urlParts->getScheme() . '://' . $urlParts->getHost());
-        $this->eventManager->dispatch('adminhtml_cache_flush_system');
+        $this->_objectManager->get(\MageSuite\StoreDomain\Model\StoreUrlMap::class)->load(true);
         $this->storeManager->setCurrentStore(null);
         $this->storeManager->setCurrentStore(null); //reset twice to make sure that current store is null (first reset reloads config fixtures and sets current store to default)
         $this->getRequest()->setParam(\Magento\Store\Model\StoreManagerInterface::PARAM_NAME, null);
