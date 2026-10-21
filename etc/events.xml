@@ -2,7 +2,9 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
     <event name="adminhtml_cache_flush_system">
-        <observer name="rebuild_store_url_map"
-                  instance="MageSuite\StoreDomain\Observer\RebuildStoreUrlMap"/>
+        <observer name="rebuild_store_url_map" instance="MageSuite\StoreDomain\Observer\RebuildStoreUrlMap"/>
+    </event>
+    <event name="adminhtml_cache_flush_all">
+        <observer name="rebuild_store_url_map" instance="MageSuite\StoreDomain\Observer\RebuildStoreUrlMap"/>
     </event>
 </config>
