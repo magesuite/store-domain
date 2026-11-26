@@ -68,8 +68,8 @@ class StoreUrlMapTest extends \PHPUnit\Framework\TestCase
      * @magentoConfigFixture store1_store web/unsecure/base_link_url http://example.com/de/
      * @magentoConfigFixture store2_store web/unsecure/base_link_url http://otherstore.com/en/
      * @magentoConfigFixture store4_store web/unsecure/base_link_url http://otherstore.com/de/
-     * @dataProvider storeUrlDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('storeUrlDataProvider')]
     public function testItResolvesStoreCodeProperly(string $url, ?string $expectedStoreCode): void
     {
         $urlParts = $this->urlParser->parse($url);
@@ -81,7 +81,7 @@ class StoreUrlMapTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($expectedStoreCode, $storeCode);
     }
 
-    protected function storeUrlDataProvider(): array
+    public static function storeUrlDataProvider(): array
     {
         return [
             [

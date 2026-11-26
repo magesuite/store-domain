@@ -28,9 +28,7 @@ class UrlParserTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('/some/path', $data->getPath());
     }
 
-    /**
-     * @dataProvider urlDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('urlDataProvider')]
     public function testItReturnsProperCode(string $requestUrl, ?string $expectedCode): void
     {
         $urlParts = $this->urlParser->parse($requestUrl);
@@ -40,7 +38,7 @@ class UrlParserTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($expectedCode, $this->urlParser->getCode());
     }
 
-    protected function urlDataProvider(): array
+    public static function urlDataProvider(): array
     {
         return [
             ['https://example.com/en/path', 'en'],

@@ -20,9 +20,9 @@ class RebuildStoreUrlMapTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
-     * @dataProvider cacheFlushEventDataProvider
      * @SuppressWarnings(PHPMD.LongMethodName)
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('cacheFlushEventDataProvider')]
     public function testItRebuildsStaleStoreUrlMapOnFirstLoadAfterCacheFlush(string $eventName): void
     {
         $this->flagManager->saveFlag(\MageSuite\StoreDomain\Model\StoreUrlMap::STORE_URL_MAP_FLAG, $this->serializer->serialize(['stale.example' => 'default']));
