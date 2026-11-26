@@ -21,6 +21,7 @@ class RebuildStoreUrlMapTest extends \PHPUnit\Framework\TestCase
 
     /**
      * @SuppressWarnings(PHPMD.LongMethodName)
+     * @dataProvider cacheFlushEventDataProvider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('cacheFlushEventDataProvider')]
     public function testItRebuildsStaleStoreUrlMapOnFirstLoadAfterCacheFlush(string $eventName): void

@@ -32,6 +32,7 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
      * @magentoConfigFixture store1_store web/seo/use_rewrites 1
      * @magentoConfigFixture store2_store web/seo/use_rewrites 1
      * @magentoConfigFixture store4_store web/seo/use_rewrites 1
+     * @dataProvider storeUrlDataProvider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('storeUrlDataProvider')]
     public function testItResolvesStoreCorrectly(string $storeUrl, string $expectedStoreCode, ?string $storeParamValue = null): void

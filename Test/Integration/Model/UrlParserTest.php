@@ -28,6 +28,9 @@ class UrlParserTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('/some/path', $data->getPath());
     }
 
+    /**
+     * @dataProvider urlDataProvider
+     */
     #[\PHPUnit\Framework\Attributes\DataProvider('urlDataProvider')]
     public function testItReturnsProperCode(string $requestUrl, ?string $expectedCode): void
     {

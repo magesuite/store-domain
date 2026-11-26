@@ -35,6 +35,7 @@ class TrimRequestedCodeFromPathInfoTest extends \PHPUnit\Framework\TestCase
      * @magentoAppIsolation enabled
      * @magentoDbIsolation enabled
      * @magentoConfigFixture default/web/url/resolve_store_by_url 1
+     * @dataProvider uriDataProvider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('uriDataProvider')]
     public function testItTrimsPathCorrectly(string $uri, string $expectedPath)
