@@ -37,6 +37,7 @@ class TrimRequestedCodeFromPathInfoTest extends \PHPUnit\Framework\TestCase
      * @magentoConfigFixture default/web/url/resolve_store_by_url 1
      * @dataProvider uriDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('uriDataProvider')]
     public function testItTrimsPathCorrectly(string $uri, string $expectedPath)
     {
         $this->request->setRequestUri($uri);
@@ -46,7 +47,7 @@ class TrimRequestedCodeFromPathInfoTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($expectedPath, $path);
     }
 
-    protected function uriDataProvider(): array
+    public static function uriDataProvider(): array
     {
         return [
             ['https://example.com/en/path', '/path'],

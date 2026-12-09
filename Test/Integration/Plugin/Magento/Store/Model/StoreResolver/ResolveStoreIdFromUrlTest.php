@@ -32,9 +32,9 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
      * @magentoConfigFixture store1_store web/seo/use_rewrites 1
      * @magentoConfigFixture store2_store web/seo/use_rewrites 1
      * @magentoConfigFixture store4_store web/seo/use_rewrites 1
-     *
      * @dataProvider storeUrlDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('storeUrlDataProvider')]
     public function testItResolvesStoreCorrectly(string $storeUrl, string $expectedStoreCode, ?string $storeParamValue = null): void
     {
         $urlParts = $this->urlParser->parse($storeUrl);
@@ -53,7 +53,7 @@ class ResolveStoreIdFromUrlTest extends \Magento\TestFramework\TestCase\Abstract
         $this->assertEquals($storeParamValue ?: $expectedStoreCode, $contextStore);
     }
 
-    protected function storeUrlDataProvider(): array
+    public static function storeUrlDataProvider(): array
     {
         return [
             ['http://localhost/en/?___store=default', 'store1', 'default'],
